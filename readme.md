@@ -55,7 +55,7 @@ Ten template types are available:
 
 ### Development dependencies
 
-- [pnpm](https://pnpm.io/) 12.21.0
+- [pnpm](https://pnpm.io/) 12.25.1
 
 <!-- /development-dependencies -->
 

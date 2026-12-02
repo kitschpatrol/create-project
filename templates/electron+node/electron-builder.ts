@@ -27,7 +27,7 @@ const config: Configuration = {
 		perMachine: false,
 	},
 	productName: 'YourAppName',
-	publish: { provider: 'github', releaseType: 'release', vPrefixedTagName: true },
+	publish: { provider: 'github', releaseType: 'release', tagNamePrefix: 'v' },
 	win: {
 		icon: 'electron/resources/icons/win/icon.ico',
 		target: [
