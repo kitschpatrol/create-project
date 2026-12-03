@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [1.14.1] - 2026-12-02
+
+### Documentation
+
+- Update the README to list pnpm 12.25.1 for development.
+
+### Maintenance
+
+- Update Bingo to 0.17.2 and `bingo-fs` to 0.9.0, and migrate the CLI to Bingo’s renamed `runTemplateCli` entry point.
+- Update pnpm to 12.25.1, Chagent to 0.9, mdat to 3.8, and the GitHub release action to 3.0.5. Refresh the CLI help plugin, Vitest, and pnpm release-age exemptions, and remove the obsolete Miniflare override for Undici.
+
 ## [1.14.0] - 2026-11-19
 
 ### Added
@@ -453,3 +464,4 @@ No notable changes.
 [1.12.1]: https://github.com/kitschpatrol/create-project/compare/v1.12.0...v1.12.1
 [1.13.0]: https://github.com/kitschpatrol/create-project/compare/v1.12.1...v1.13.0
 [1.14.0]: https://github.com/kitschpatrol/create-project/compare/v1.13.0...v1.14.0
+[1.14.1]: https://github.com/kitschpatrol/create-project/compare/v1.14.0...v1.14.1
