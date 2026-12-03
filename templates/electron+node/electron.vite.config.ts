@@ -19,7 +19,7 @@ export default defineConfig({
 	},
 	renderer: {
 		build: {
-			rollupOptions: { input: 'index.html' },
+			rolldownOptions: { input: 'index.html' },
 		},
 		root: '.',
 	},

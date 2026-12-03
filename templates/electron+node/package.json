@@ -33,22 +33,22 @@
 		"test": "vitest run"
 	},
 	"dependencies": {
-		"lognow": "^0.8.8"
+		"lognow": "^0.8.10"
 	},
 	"devDependencies": {
-		"@kitschpatrol/chagent": "^0.8.0",
+		"@kitschpatrol/chagent": "^0.9.0",
 		"@kitschpatrol/electron-vite": "^6.0.0-fork.1",
 		"@kitschpatrol/shared-config": "^8.15.0",
 		"@types/node": "~24.13.6",
 		"bumpp": "^12.3.0",
-		"electron": "^45.3.4",
+		"electron": "^45.5.0",
 		"electron-builder": "^26.18.0",
 		"shx": "^0.4.0",
 		"typescript": "~6.0.3",
-		"vite": "^8.3.8",
-		"vitest": "^5.1.1"
+		"vite": "^8.4.0",
+		"vitest": "^5.1.2"
 	},
-	"packageManager": "pnpm@12.21.0",
+	"packageManager": "pnpm@12.25.1",
 	"engines": {
 		"node": "^24.18.0 || >=26.3.0"
 	}

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { runTemplateCLI } from 'bingo'
+import { runTemplateCli } from 'bingo'
 import template from './template'
 
 // Bingo builds its "run again" tip from the basename of process.argv[1],
@@ -16,4 +16,4 @@ process.stdout.write = ((...args: Parameters<typeof process.stdout.write>) => {
 	return originalWrite(...args)
 }) as typeof process.stdout.write
 
-process.exitCode = await runTemplateCLI(template)
+process.exitCode = await runTemplateCli(template)
