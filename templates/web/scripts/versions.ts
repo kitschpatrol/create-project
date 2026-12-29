@@ -1,4 +1,4 @@
-/* eslint-disable ts/no-restricted-types, unicorn/no-null -- Unavailable version.json fields are null. */
+/* eslint-disable unicorn/no-null -- Unavailable version.json fields are null. */
 
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'

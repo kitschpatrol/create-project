@@ -12,4 +12,5 @@ export const id = '{{{github-repository}}}'
 export const plugins: TpPlugin[] = [textInputPlugin]
 
 // Compiled styles, installed by Tweakpane when the bundle is registered.
-export const css: string = pluginCss
+// eslint-disable-next-line unicorn/prefer-export-from -- A re-export moves the styles to a separate chunk without type declarations.
+export const css = pluginCss

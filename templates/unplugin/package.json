@@ -75,7 +75,7 @@
 	"devDependencies": {
 		"@farmfe/core": ">=2.0.2",
 		"@kitschpatrol/chagent": "^0.11.0",
-		"@kitschpatrol/shared-config": "^8.15.0",
+		"@kitschpatrol/shared-config": "^8.16.0",
 		"@vitest/browser-playwright": "^5.1.2",
 		"bumpp": "^12.3.0",
 		"esbuild": "*",

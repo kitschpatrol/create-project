@@ -47,7 +47,7 @@
 	"devDependencies": {
 		"@arethetypeswrong/core": "^0.18.5",
 		"@kitschpatrol/chagent": "^0.11.0",
-		"@kitschpatrol/shared-config": "^8.15.0",
+		"@kitschpatrol/shared-config": "^8.16.0",
 		"bumpp": "^12.3.0",
 		"publint": "^0.3.25",
 		"shx": "^0.4.0",

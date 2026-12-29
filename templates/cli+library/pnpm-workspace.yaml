@@ -1,3 +1,26 @@
+minimumReleaseAgeExclude:
+  - '@kitschpatrol/cspell-config@8.16.0'
+  - '@kitschpatrol/eslint-config@8.16.0'
+  - '@kitschpatrol/knip-config@8.16.0'
+  - '@kitschpatrol/mdat-config@8.16.0'
+  - '@kitschpatrol/prettier-config@8.16.0'
+  - '@kitschpatrol/remark-config@8.16.0'
+  - '@kitschpatrol/repo-config@8.16.0'
+  - '@kitschpatrol/shared-config@8.16.0'
+  - '@kitschpatrol/stylelint-config@8.16.0'
+  - '@kitschpatrol/typescript-config@8.16.0'
+  - '@stylistic/eslint-plugin@6.1.2'
+  - '@typescript-eslint/eslint-plugin@8.79.0'
+  - '@typescript-eslint/parser@8.79.0'
+  - '@typescript-eslint/scope-manager@8.79.0'
+  - '@typescript-eslint/type-utils@8.79.0'
+  - '@typescript-eslint/types@8.79.0'
+  - '@typescript-eslint/utils@8.79.0'
+  - '@typescript-eslint/visitor-keys@8.79.0'
+  - '@vitest/eslint-plugin@1.6.30'
+  - eslint-plugin-jsdoc@65.11.0
+  - magicast@0.6.1
+  - prettier-plugin-jsdoc@1.11.1
 overrides:
   # These callers use glob's promise API. Remove each override when the caller upgrades from glob 10.
   '@npmcli/map-workspaces@3>glob@10': ^15.0.0

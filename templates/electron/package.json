@@ -37,7 +37,7 @@
 	},
 	"devDependencies": {
 		"@kitschpatrol/chagent": "^0.11.0",
-		"@kitschpatrol/shared-config": "^8.15.0",
+		"@kitschpatrol/shared-config": "^8.16.0",
 		"@types/node": "~24.13.6",
 		"bumpp": "^12.3.0",
 		"electron": "^45.8.2",
