@@ -23,7 +23,7 @@
 	"scripts": {
 		"bench": "vitest bench --run",
 		"bench:baseline": "vitest bench --run",
-		"build": "shx rm -rf dist && vite build && tsx ./scripts/versions.ts > ./dist/{{{github-repository}}}/version.json",
+		"build": "shx rm -rf dist && vite build && metascope --template versionJson > ./dist/{{{github-repository}}}/version.json",
 		"clean-deep": "shx rm -f pnpm-lock.yaml && git clean -fdX",
 		"dev": "poptab && vite",
 		"fix": "ksc fix",
@@ -37,6 +37,7 @@
 		"@kitschpatrol/shared-config": "^8.16.0",
 		"@types/node": "~26.6.12",
 		"bumpp": "^12.3.0",
+		"metascope": "0.14.0",
 		"modern-web-guidance": "^1.0.5",
 		"open": "^11.0.4",
 		"poptab": "^1.2.4",

@@ -27,6 +27,8 @@ minimumReleaseAgeExclude:
   - '@typescript-eslint/project-service@8.79.0'
   - '@typescript-eslint/tsconfig-utils@8.79.0'
   - '@typescript-eslint/typescript-estree@8.79.0'
+  - lognow@0.9.0
+  - metascope@0.14.0
 overrides:
   # These callers use glob's promise API. Remove each override when the caller upgrades from glob 10.
   '@npmcli/map-workspaces@3>glob@10': ^15.0.0
