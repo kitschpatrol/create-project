@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { runTemplateCli } from 'bingo'
+import { name, version } from '../package.json' with { type: 'json' }
 import template from './template'
 
 // Bingo suggests commands as `<package runner> @kitschpatrol/create-project` and
@@ -15,4 +16,6 @@ process.stdout.write = ((...args: Parameters<typeof process.stdout.write>) => {
 	return originalWrite(...args)
 }) as typeof process.stdout.write
 
-process.exitCode = await runTemplateCli(template)
+// Without explicit package data, Bingo looks for package.json relative to its
+// caller's stack frame, which throws under Vitest on Windows (`D:/…` isn't a URL).
+process.exitCode = await runTemplateCli(template, { name, version })
