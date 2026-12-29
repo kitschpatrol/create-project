@@ -4,6 +4,8 @@
  * @module
  */
 
+import type { UnpluginInstance } from 'unplugin'
+import type { Options } from './core/options'
 import { starter } from './index'
 
 /**
@@ -17,6 +19,7 @@ import { starter } from './index'
  * 	Bun.build({ plugins: [starter()] })
  * 	```
  */
-const { bun } = starter
+// eslint-disable-next-line prefer-destructuring -- The inferred type isn't importable from the declaration file
+const bun: UnpluginInstance<Options | undefined, false>['bun'] = starter.bun
 export default bun
 export { bun as 'module.exports' }
