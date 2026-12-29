@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [1.15.0] - 2026-12-29
+
+### Changed
+
+- Generate `unplugin` projects with Rsbuild support and a Vite-based Astro integration. Switch `web` projects from Wrangler to the Cloudflare CLI (`cf`) and `cloudflare.config.ts`.
+
+### Documentation
+
+- Use `pnpm create @kitschpatrol/project@latest` in CLI help, README examples, and post-setup suggestions across npm, pnpm, Yarn, and Bun. Document `--repo-visibility` for new GitHub repositories created with `--remote`.
+
+### Maintenance
+
+- Update Bingo to 0.18.2, pnpm to 12.31.0, Chagent to 0.11.0, and Shared Config to 8.16.0. Add `glob` overrides, expand CLI and template tests, and verify release tags against the default branch with `git merge-base --is-ancestor`.
+
 ## [1.14.1] - 2026-12-02
 
 ### Documentation
@@ -465,3 +479,4 @@ No notable changes.
 [1.13.0]: https://github.com/kitschpatrol/create-project/compare/v1.12.1...v1.13.0
 [1.14.0]: https://github.com/kitschpatrol/create-project/compare/v1.13.0...v1.14.0
 [1.14.1]: https://github.com/kitschpatrol/create-project/compare/v1.14.0...v1.14.1
+[1.15.0]: https://github.com/kitschpatrol/create-project/compare/v1.14.1...v1.15.0
