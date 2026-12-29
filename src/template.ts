@@ -143,6 +143,7 @@ export default createTemplate({
 								'playground/index.html',
 								'playground/package.json',
 								'readme.md',
+								'src/astro.ts',
 								'src/bun.ts',
 								'src/esbuild.ts',
 								'src/farm.ts',

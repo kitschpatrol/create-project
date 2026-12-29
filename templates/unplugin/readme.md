@@ -156,6 +156,29 @@ await Bun.build({
 
 </details>
 
+### Astro
+
+Astro is not an [official unplugin target](https://unplugin.unjs.io/guide/), but it builds with Vite. The `/astro` entry point is an Astro integration that registers the Vite plugin. It supports Astro 4 through 7.
+
+In `astro.config.ts`:
+
+```ts
+import starter from '{{{github-repository}}}/astro'
+import { defineConfig } from 'astro/config'
+
+export default defineConfig({
+  integrations: [starter()],
+})
+```
+
+The plugin skips `.astro` files by default. To transform them as well, set `include`:
+
+```ts
+starter({ include: [/\.astro$/v, /\.[cm]?[jt]sx?$/v] })
+```
+
+`astro add` does not support entry points below the package root, so add the integration to the config by hand.
+
 ## Development notes
 
 ### Agent skills

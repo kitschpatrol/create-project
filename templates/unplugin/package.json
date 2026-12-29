@@ -13,6 +13,8 @@
 		"esbuild",
 		"farm",
 		"bun",
+		"astro",
+		"withastro",
 		"transform",
 		"npm-package"
 	],
@@ -33,6 +35,7 @@
 	"exports": {
 		".": "./dist/index.js",
 		"./api": "./dist/api.js",
+		"./astro": "./dist/astro.js",
 		"./bun": "./dist/bun.js",
 		"./esbuild": "./dist/esbuild.js",
 		"./farm": "./dist/farm.js",
@@ -81,6 +84,7 @@
 		"@rsbuild/core": "^2.3.10",
 		"@rspack/core": "^2.3.7",
 		"@vitest/browser-playwright": "^5.1.2",
+		"astro": "^7.5.3",
 		"bumpp": "^12.3.0",
 		"esbuild": "*",
 		"poptab": "^1.2.4",
@@ -97,6 +101,7 @@
 		"@farmfe/core": ">=1",
 		"@rsbuild/core": "^1.0.1 || ^2",
 		"@rspack/core": "^1 || ^2",
+		"astro": "^4 || ^5 || ^6 || ^7",
 		"esbuild": "*",
 		"rolldown": "^1",
 		"rollup": "^4.1 || ^5",
@@ -111,6 +116,9 @@
 			"optional": true
 		},
 		"@rspack/core": {
+			"optional": true
+		},
+		"astro": {
 			"optional": true
 		},
 		"esbuild": {
