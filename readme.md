@@ -55,7 +55,7 @@ Ten template types are available:
 
 ### Development dependencies
 
-- [pnpm](https://pnpm.io/) 12.25.1
+- [pnpm](https://pnpm.io/) 12.31.0
 
 <!-- /development-dependencies -->
 
@@ -66,9 +66,9 @@ for its requirements.
 ### Agent skills
 
 `pnpm install` links agent skills from approved dependencies into
-`.agents/skills`, as configured by the `permissions` and
+`.agents/skills` and `.claude/skills`, as configured by the `permissions` and
 `skills` settings in `pnpm-workspace.yaml`. This applies to this repository and
-every generated project. The directory is ignored by Git.
+every generated project. Both directories are ignored by Git.
 
 ## Usage
 
@@ -106,6 +106,9 @@ Bingo template options:
 
   --remote (boolean): Whether to create a remote repository on GitHub if one does not already exist.
       npx @kitschpatrol/create-project --remote
+
+  --repo-visibility ("public" | "private" | "internal"): Whether a newly created remote repository should be public, private, or internal. Requires --remote.
+      npx @kitschpatrol/create-project --repo-visibility private
 
   --repository (string): What the repository will be named.
       npx @kitschpatrol/create-project --repository my-fancy-project

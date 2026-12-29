@@ -45,8 +45,8 @@ export default createTemplate({
 	},
 	options: {
 		/* eslint-disable perfectionist/sort-objects */
-		// Bingo's CLI parser and select prompt understand unions of literals but
-		// not enums, so `--type` must be modeled this way to work on the CLI.
+		// Bingo's `--help` lists the members of a union of literals, but shows an
+		// enum only as "enum", so `--type` is modeled this way to document its values.
 		type: z
 			.union(TEMPLATE_TYPES.map((type) => z.literal(type)))
 			.default('minimal')
