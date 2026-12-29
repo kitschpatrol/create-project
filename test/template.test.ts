@@ -447,6 +447,27 @@ assert.equal(doSomethingElse(), 'Something else happened')
 				expect(output).toContain('8 / 8 Commands Succeeded')
 			}, 300_000) // 5 minute timeout for lint
 
+			if (templateType === 'web') {
+				it('should produce a deployable Cloudflare build', async () => {
+					const assets = path.join(tempDirectory, '.cloudflare/output/v1/workers/default/assets')
+					const html = await fs.readFile(path.join(assets, 'index.html'), 'utf8')
+					expect(html).toContain('src="/test-web/assets/')
+
+					// Written by a separate step after `vite build`, straight into its output.
+					const version = JSON.parse(
+						await fs.readFile(path.join(assets, 'version.json'), 'utf8'),
+					) as { package: { name: string } }
+					expect(version.package.name).toBe('test-web')
+
+					// Exits non-zero on an invalid build. Needs no credentials or network access.
+					runCommand(
+						'pnpm cf deploy --prebuilt --dry-run',
+						tempDirectory,
+						'Validate Cloudflare deployment',
+					)
+				})
+			}
+
 			it('should test without errors', () => {
 				const output = runCommand('pnpm run test', tempDirectory, `Test for ${templateType}`)
 				expect(output).toBeDefined()

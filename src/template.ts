@@ -84,7 +84,7 @@ export default createTemplate({
 		const now = new Date()
 		const extraOptions = {
 			...options,
-			// ISO calendar date, e.g. for Wrangler's `compatibility_date`
+			// ISO calendar date, e.g. for Cloudflare's `compatibilityDate`
 			date: now.toISOString().slice(0, 10),
 			year: now.getFullYear(),
 		}
@@ -137,9 +137,7 @@ export default createTemplate({
 					...(options.type === 'tweakpane-plugin'
 						? ['demo/index.html', 'readme.md', 'src/index.ts', 'tsdown.config.ts']
 						: []),
-					...(options.type === 'web'
-						? ['scripts/preview.ts', 'vite.config.ts', 'wrangler.jsonc']
-						: []),
+					...(options.type === 'web' ? ['cloudflare.config.ts', 'vite.config.ts'] : []),
 					...(options.type === 'unplugin'
 						? [
 								'playground/index.html',
