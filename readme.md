@@ -32,9 +32,9 @@ Ten template types are available:
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `minimal`          | Bare TypeScript scratch project, run with [tsx](https://tsx.hirok.io) — no build step.                                                                                                                                                                                                   |
 | `web`              | [Vite](https://vite.dev/) web app with [Vitest](https://vitest.dev/) tests, deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) with the [Cloudflare CLI](https://developers.cloudflare.com/cf/).                                                 |
-| `cli`              | Node.js command-line tool using [yargs](https://yargs.js.org/), bundled with [tsdown](https://tsdown.dev/) for publication to npm.                                                                                                                                                       |
+| `cli`              | Node.js command-line tool using [yargs](https://yargs.js.org/), bundled with [tsdown](https://tsdown.dev/) for publication to npm and a [Homebrew](https://brew.sh/) tap.                                                                                                                |
 | `library`          | ESM npm library with type declarations, bundled with [tsdown](https://tsdown.dev/).                                                                                                                                                                                                      |
-| `cli+library`      | ESM library built for a neutral platform and npm-installed Node.js CLI, with separate builds and an optional shared Node.js build.                                                                                                                                                       |
+| `cli+library`      | ESM library built for a neutral platform and npm-installed Node.js CLI, with separate builds and an optional shared Node.js build. The CLI is also published to a [Homebrew](https://brew.sh/) tap.                                                                                      |
 | `lit`              | Single [Lit](https://lit.dev/) web component published as an ESM npm package, with a [Vite](https://vite.dev/) development playground.                                                                                                                                                   |
 | `electron`         | [Electron](https://www.electronjs.org/) app using [vite-plugin-electron](https://github.com/electron-vite/vite-plugin-electron) and [electron-builder](https://www.electron.build/).                                                                                                     |
 | `electron+node`    | [Electron](https://www.electronjs.org/) app with Node-targeted main and preload builds via [electron-vite](https://electron-vite.org) (using the [@kitschpatrol/electron-vite](https://github.com/kitschpatrol/electron-vite) fork) and [electron-builder](https://www.electron.build/). |
@@ -137,10 +137,15 @@ Create Kitschpatrol Project options:
   --github-repository (string): The name of the repository / package.
   --npm-token-command (string): A shell command that returns a granular token for publishing to the npm registry.
   --npm-otp-command (string): A shell command that returns a one-time password for publishing to the npm registry.
+  --homebrew-tap (string): The Homebrew tap that CLI templates publish to, as "owner/name".
   --github-token-command (string): A shell command that returns a token for publishing GitHub releases.
 ```
 
 <!-- /cli-help-trimmed -->
+
+Pass `--type` as a flag to skip the prompts for options that the template
+doesn't use. If you pick the type at the prompt instead, you'll be asked about
+every option, because Bingo can't make one prompt depend on another.
 
 ### Changelogs
 
@@ -194,6 +199,25 @@ NPM_TOKEN=$(op read 'op://Personal/npm/token') pnpm release
 As of August 2026, [2fa is required](https://docs.npmjs.com/about-access-tokens#account-identity-actions-require-an-interactive-2fa-challenge) alongside the token for publishing packages to npm.
 
 The default `--npm-otp-command` template value expects you to have the [1Password CLI installed](https://1password.com/downloads/command-line), with your npm OTP configured and stored at a specific path in 1Password.
+
+### Homebrew publishing configuration
+
+The `release` script in the `cli` and `cli+library` templates ends by running
+[brewpub](https://github.com/kitschpatrol/brewpub), which creates or updates the
+package's formula in a Homebrew tap after the new version is published to npm.
+
+Set the tap with `--homebrew-tap`, in the form `owner/name`. The default is
+`kitschpatrol/tap`, so pass your own. The tap's GitHub repository, conventionally
+`<owner>/homebrew-<name>`, must already exist.
+
+Brewpub needs a GitHub token with write access to the tap. It uses the
+`BREWPUB_TOKEN` or `GITHUB_TOKEN` environment variable if one is set, and
+otherwise the token from `gh auth token`.
+
+MDAT finds the tap in the `release` script and adds a Homebrew badge and install
+instructions to the generated readme. If you don't want to publish to Homebrew,
+remove the `brewpub` command from the script and `brewpub` from
+`devDependencies`, then run `pnpm fix`.
 
 ### GitHub release configuration
 

@@ -17,6 +17,64 @@ export const TEMPLATE_TYPES = [
 	'tweakpane-plugin',
 ] as const
 
+type TemplateType = (typeof TEMPLATE_TYPES)[number]
+
+// Same form that brewpub accepts for `--tap`
+const HOMEBREW_TAP_REGEX = /^[\w.\-]+\/[\w.\-]+$/v
+
+const templateOptions = {
+	/* eslint-disable perfectionist/sort-objects */
+	// Bingo's `--help` lists the members of a union of literals, but shows an
+	// enum only as "enum", so `--type` is modeled this way to document its values.
+	type: z
+		.union(TEMPLATE_TYPES.map((type) => z.literal(type)))
+		.default('minimal')
+		.describe('The type of project to create'),
+	'author-name': z.string().default('Eric Mika').describe('The name of the author'),
+	'author-email': z.string().default('eric@ericmika.com').describe('The email of the author'),
+	'author-url': z.string().default('https://ericmika.com').describe('The URL of the author'),
+	'cli-command-name': z
+		.string()
+		.default('new-project')
+		.describe('CLI command name (if applicable)'),
+	'github-owner': z.string().default('kitschpatrol').describe('The owner of the repository'),
+	'github-repository': z
+		.string()
+		.default(`new-project`)
+		.describe('The name of the repository / package'),
+	'npm-token-command': z
+		.string()
+		.default("op read 'op://Personal/npm/token'")
+		.describe('A shell command that returns a granular token for publishing to the npm registry'),
+	'npm-otp-command': z
+		.string()
+		.default('op item get npm --otp')
+		.describe(
+			'A shell command that returns a one-time password for publishing to the npm registry',
+		),
+	'homebrew-tap': z
+		.string()
+		.regex(HOMEBREW_TAP_REGEX, 'Expected a tap in the form "owner/name", e.g. "kitschpatrol/tap"')
+		.default('kitschpatrol/tap')
+		.describe('The Homebrew tap that CLI templates publish to, as "owner/name"'),
+	'github-token-command': z
+		.string()
+		.default("op read 'op://Personal/GitHub Mika/PERSONAL_ACCESS_TOKEN'")
+		.describe('A shell command that returns a token for publishing GitHub releases'),
+	/* eslint-enable perfectionist/sort-objects */
+}
+
+type TypeSpecificOption =
+	'cli-command-name' | 'github-token-command' | 'homebrew-tap' | 'npm-otp-command'
+
+/** Options that only some templates use, with the templates that use them. */
+const typeSpecificOptions = new Map<TypeSpecificOption, readonly TemplateType[]>([
+	['cli-command-name', ['cli', 'cli+library']],
+	['github-token-command', ['electron', 'electron+node']],
+	['homebrew-tap', ['cli', 'cli+library']],
+	['npm-otp-command', ['cli', 'library', 'cli+library', 'lit', 'unplugin', 'tweakpane-plugin']],
+])
+
 const LOCAL_FILES_REGEX = /node_modules|pnpm-lock\.yaml|skills-lock\.json|\.agents|\.claude/v
 
 /**
@@ -43,41 +101,25 @@ export default createTemplate({
 		// 	repository: 'https://github.com/kitschpatrol/create-project',
 		// },
 	},
-	options: {
-		/* eslint-disable perfectionist/sort-objects */
-		// Bingo's `--help` lists the members of a union of literals, but shows an
-		// enum only as "enum", so `--type` is modeled this way to document its values.
-		type: z
-			.union(TEMPLATE_TYPES.map((type) => z.literal(type)))
-			.default('minimal')
-			.describe('The type of project to create'),
-		'author-name': z.string().default('Eric Mika').describe('The name of the author'),
-		'author-email': z.string().default('eric@ericmika.com').describe('The email of the author'),
-		'author-url': z.string().default('https://ericmika.com').describe('The URL of the author'),
-		'cli-command-name': z
-			.string()
-			.default('new-project')
-			.describe('CLI command name (if applicable)'),
-		'github-owner': z.string().default('kitschpatrol').describe('The owner of the repository'),
-		'github-repository': z
-			.string()
-			.default(`new-project`)
-			.describe('The name of the repository / package'),
-		'npm-token-command': z
-			.string()
-			.default("op read 'op://Personal/npm/token'")
-			.describe('A shell command that returns a granular token for publishing to the npm registry'),
-		'npm-otp-command': z
-			.string()
-			.default('op item get npm --otp')
-			.describe(
-				'A shell command that returns a one-time password for publishing to the npm registry',
-			),
-		'github-token-command': z
-			.string()
-			.default("op read 'op://Personal/GitHub Mika/PERSONAL_ACCESS_TOKEN'")
-			.describe('A shell command that returns a token for publishing GitHub releases'),
-		/* eslint-enable perfectionist/sort-objects */
+	options: templateOptions,
+	/**
+	 * Bingo can't make one prompt depend on the answer to another, but it does
+	 * skip the prompt for any option that already has a value. When `--type` is
+	 * passed as a flag, fill in the options that template doesn't use.
+	 */
+	prepare({ options: { type } }) {
+		if (type === undefined) {
+			return {}
+		}
+
+		const unusedDefaults: Partial<Record<TypeSpecificOption, string>> = {}
+		for (const [option, types] of typeSpecificOptions) {
+			if (!types.includes(type)) {
+				unusedDefaults[option] = templateOptions[option].def.defaultValue
+			}
+		}
+
+		return unusedDefaults
 	},
 	async produce({ options }) {
 		// Add some calculated options to the template

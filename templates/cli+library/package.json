@@ -42,7 +42,7 @@
 		"clean-deep": "shx rm -f pnpm-lock.yaml && git clean -fdX",
 		"fix": "pnpm build && ksc fix",
 		"lint": "pnpm build && ksc lint",
-		"release": "bumpp --commit 'Release: %s' --all --execute 'chagent' && pnpm build && pnpm publish --otp $({{{npm-otp-command}}})",
+		"release": "bumpp --commit 'Release: %s' --all --execute 'chagent' && pnpm build && pnpm publish --otp $({{{npm-otp-command}}}) && brewpub --tap {{{homebrew-tap}}}",
 		"test": "vitest run"
 	},
 	"dependencies": {
@@ -55,6 +55,7 @@
 		"@arethetypeswrong/core": "^0.18.5",
 		"@kitschpatrol/chagent": "^0.11.0",
 		"@kitschpatrol/shared-config": "^8.16.0",
+		"brewpub": "^0.5.2",
 		"bumpp": "^12.3.0",
 		"mdat-plugin-cli-help": "^3.5.0",
 		"publint": "^0.3.25",

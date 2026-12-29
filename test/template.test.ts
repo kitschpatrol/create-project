@@ -128,6 +128,7 @@ describe('Template Generation and Build Tests', () => {
 						'github-owner': 'test-owner',
 						'github-repository': `test-${templateType.replace('+', '-')}`,
 						'github-token-command': "echo 'test-token'",
+						'homebrew-tap': 'test-owner/tap',
 						'npm-otp-command': "echo 'test-otp'",
 						'npm-token-command': "echo 'test-auth'",
 						type: templateType,
@@ -184,7 +185,21 @@ describe('Template Generation and Build Tests', () => {
 				expect(output).toBeDefined()
 			}, 300_000) // 5 minute timeout for build
 
-			if (templateType === 'unplugin') {
+			if (templateType === 'cli' || templateType === 'cli+library') {
+				it('should publish to the Homebrew tap on release', async () => {
+					const packageJson = JSON.parse(
+						await fs.readFile(path.join(tempDirectory, 'package.json'), 'utf8'),
+					) as { scripts: { release: string } }
+					expect(packageJson.scripts.release.endsWith('&& brewpub --tap test-owner/tap')).toBe(true)
+					runCommand('pnpm exec brewpub --version', tempDirectory, 'Run brewpub')
+
+					// MDAT derives the formula from the `release` script when `pnpm fix` runs
+					const readme = await fs.readFile(path.join(tempDirectory, 'readme.md'), 'utf8')
+					expect(readme).toContain(
+						`brew install test-owner/tap/test-${templateType.replace('+', '-')}`,
+					)
+				})
+			} else if (templateType === 'unplugin') {
 				it('should export every entry point and mark all peers as optional', async () => {
 					const packageJson = JSON.parse(
 						await fs.readFile(path.join(tempDirectory, 'package.json'), 'utf8'),
