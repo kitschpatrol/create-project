@@ -27,4 +27,13 @@ export default eslintConfig(
 			'json-package/require-version': 'off',
 		},
 	},
+	// Template-dev-only-start (stripped at generation)
+	{
+		// Markdown code blocks contain the package-name placeholder before generation.
+		files: ['**/*.md/*.{js,ts,jsx,tsx}'],
+		rules: {
+			'import/no-unresolved': ['error', { ignore: ['^[{]{3}github-repository[}]{3}/'] }],
+		},
+	},
+	// Template-dev-only-end
 )

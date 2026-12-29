@@ -14,6 +14,150 @@
 
 <!-- install -->
 
+## Usage
+
+Import the entry point for your bundler and add it to the plugin list.
+
+<details>
+<summary>Vite</summary>
+
+In `vite.config.ts`:
+
+```ts
+import starter from '{{{github-repository}}}/vite'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [starter()],
+})
+```
+
+</details>
+
+<details>
+<summary>Rollup</summary>
+
+In `rollup.config.js`:
+
+```js
+import starter from '{{{github-repository}}}/rollup'
+
+export default {
+  plugins: [starter()],
+}
+```
+
+</details>
+
+<details>
+<summary>Rolldown</summary>
+
+In `rolldown.config.ts`:
+
+```ts
+import starter from '{{{github-repository}}}/rolldown'
+import { defineConfig } from 'rolldown'
+
+export default defineConfig({
+  plugins: [starter()],
+})
+```
+
+</details>
+
+<details>
+<summary>webpack</summary>
+
+In `webpack.config.js`:
+
+```js
+import starter from '{{{github-repository}}}/webpack'
+
+export default {
+  plugins: [starter()],
+}
+```
+
+</details>
+
+<details>
+<summary>Rspack</summary>
+
+In `rspack.config.js`:
+
+```js
+import starter from '{{{github-repository}}}/rspack'
+
+export default {
+  plugins: [starter()],
+}
+```
+
+</details>
+
+<details>
+<summary>Rsbuild</summary>
+
+In `rsbuild.config.ts`:
+
+```ts
+import starter from '{{{github-repository}}}/rsbuild'
+import { defineConfig } from '@rsbuild/core'
+
+export default defineConfig({
+  plugins: [starter()],
+})
+```
+
+</details>
+
+<details>
+<summary>esbuild</summary>
+
+```js
+import starter from '{{{github-repository}}}/esbuild'
+import { build } from 'esbuild'
+
+await build({
+  plugins: [starter()],
+})
+```
+
+</details>
+
+<details>
+<summary>Farm</summary>
+
+In `farm.config.ts`:
+
+```ts
+import starter from '{{{github-repository}}}/farm'
+import { defineConfig } from '@farmfe/core'
+
+export default defineConfig({
+  plugins: [starter()],
+})
+```
+
+</details>
+
+<details>
+<summary>Bun</summary>
+
+```ts
+import starter from '{{{github-repository}}}/bun'
+
+await Bun.build({
+  entrypoints: ['./src/index.ts'],
+  outdir: './dist',
+  plugins: [starter()],
+})
+```
+
+</details>
+
+## Development notes
+
 ### Agent skills
 
 `pnpm install` links agent skills from `@kitschpatrol/shared-config` into

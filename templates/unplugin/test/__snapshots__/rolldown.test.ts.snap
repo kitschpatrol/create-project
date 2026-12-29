@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`rolldown > basic.js 1`] = `
+"// basic.js
+// test/fixtures/basic.js
+const message = "Hello from {{{github-repository}}}";
+export { message };
+"
+`;

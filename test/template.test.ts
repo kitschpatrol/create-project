@@ -184,6 +184,61 @@ describe('Template Generation and Build Tests', () => {
 				expect(output).toBeDefined()
 			}, 300_000) // 5 minute timeout for build
 
+			if (templateType === 'unplugin') {
+				it('should export every entry point and mark all peers as optional', async () => {
+					const packageJson = JSON.parse(
+						await fs.readFile(path.join(tempDirectory, 'package.json'), 'utf8'),
+					) as {
+						exports: Record<string, string>
+						peerDependencies: Record<string, string>
+						peerDependenciesMeta: Record<string, { optional: boolean }>
+					}
+
+					const sourceFiles = await fs.readdir(path.join(tempDirectory, 'src'))
+					const entryPoints = sourceFiles
+						.filter((file) => file.endsWith('.ts') && file !== 'index.ts')
+						.map((file) => `./${path.basename(file, '.ts')}`)
+					expect(Object.keys(packageJson.exports).toSorted()).toEqual(
+						['.', './package.json', ...entryPoints].toSorted(),
+					)
+					for (const target of Object.values(packageJson.exports)) {
+						await expect(fs.access(path.join(tempDirectory, target))).resolves.toBeUndefined()
+					}
+
+					expect(packageJson.peerDependenciesMeta).toEqual(
+						Object.fromEntries(
+							Object.keys(packageJson.peerDependencies).map((name) => [name, { optional: true }]),
+						),
+					)
+				})
+
+				it('should run the plugin in the playground', async () => {
+					runCommand('pnpm -C playground run build', tempDirectory, 'Build unplugin playground')
+					const sources = await readBuiltJavaScript(
+						path.join(tempDirectory, 'playground/dist/assets'),
+					)
+					const bundle = sources.join('\n')
+					expect(bundle).toContain('Hello from test-unplugin')
+					expect(bundle).not.toContain('__UNPLUGIN__')
+				}, 300_000)
+			}
+
+			it('should fill in every template placeholder', async () => {
+				const textFiles = fs.glob('**/*.{html,json,md,snap,ts}', {
+					cwd: tempDirectory,
+					exclude: ['**/node_modules/**', '**/dist/**'],
+				})
+				const unfilled: string[] = []
+				for await (const file of textFiles) {
+					const contents = await fs.readFile(path.join(tempDirectory, file), 'utf8')
+					if (contents.includes('{{{')) {
+						unfilled.push(file)
+					}
+				}
+
+				expect(unfilled).toEqual([])
+			})
+
 			if (templateType === 'tweakpane-plugin') {
 				const distributions = [
 					'test-tweakpane-plugin.js',

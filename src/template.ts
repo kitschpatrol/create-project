@@ -142,15 +142,18 @@ export default createTemplate({
 						? [
 								'playground/index.html',
 								'playground/package.json',
+								'readme.md',
 								'src/bun.ts',
 								'src/esbuild.ts',
 								'src/farm.ts',
 								'src/index.ts',
 								'src/rolldown.ts',
 								'src/rollup.ts',
+								'src/rsbuild.ts',
 								'src/rspack.ts',
 								'src/vite.ts',
 								'src/webpack.ts',
+								'test/__snapshots__/rolldown.test.ts.snap',
 								'test/__snapshots__/rollup.test.ts.snap',
 							]
 						: []),

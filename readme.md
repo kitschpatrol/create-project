@@ -39,7 +39,7 @@ Ten template types are available:
 | `electron`         | [Electron](https://www.electronjs.org/) app using [vite-plugin-electron](https://github.com/electron-vite/vite-plugin-electron) and [electron-builder](https://www.electron.build/).                                                                                                     |
 | `electron+node`    | [Electron](https://www.electronjs.org/) app with Node-targeted main and preload builds via [electron-vite](https://electron-vite.org) (using the [@kitschpatrol/electron-vite](https://github.com/kitschpatrol/electron-vite) fork) and [electron-builder](https://www.electron.build/). |
 | `tweakpane-plugin` | [Tweakpane](https://tweakpane.github.io/docs/) 4 plugin with modern build toolchain and improved treeshaking. Alternative to the [official template](https://github.com/tweakpane/plugin-template).                                                                                      |
-| `unplugin`         | Universal bundler plugin via [unplugin](https://unplugin.unjs.io/), targeting Vite, Rollup, Rolldown, webpack, Rspack, esbuild, Farm, and Bun.                                                                                                                                           |
+| `unplugin`         | Universal bundler plugin via [unplugin](https://unplugin.unjs.io/), targeting Vite, Rollup, Rolldown, webpack, Rspack, Rsbuild, esbuild, Farm, and Bun.                                                                                                                                  |
 
 ## Getting started
 

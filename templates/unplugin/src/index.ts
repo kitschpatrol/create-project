@@ -3,8 +3,11 @@ import { createUnplugin } from 'unplugin'
 import type { Options } from './core/options'
 import { resolveOptions } from './core/options'
 
+const PLACEHOLDER = '__UNPLUGIN__'
+
 /**
- * A starter unplugin template.
+ * A starter unplugin template. Replaces `__UNPLUGIN__` in matching modules with
+ * a greeting.
  */
 export const starter: UnpluginInstance<Options | undefined, false> = createUnplugin(
 	(rawOptions = {}) => {
@@ -16,13 +19,14 @@ export const starter: UnpluginInstance<Options | undefined, false> = createUnplu
 			name,
 			transform: {
 				filter: {
+					code: PLACEHOLDER,
 					id: {
 						exclude: options.exclude,
 						include: options.include,
 					},
 				},
-				handler(code, _id) {
-					return `// {{{github-repository}}} injected\n${code}`
+				handler(code) {
+					return code.replaceAll(PLACEHOLDER, 'Hello from {{{github-repository}}}')
 				},
 			},
 		}

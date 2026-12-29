@@ -1,1 +1,1 @@
-export const someValue = 10
+export const message = '__UNPLUGIN__'

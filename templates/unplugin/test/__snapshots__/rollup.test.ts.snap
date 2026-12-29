@@ -2,9 +2,8 @@
 
 exports[`rollup > basic.js 1`] = `
 "// basic.js
-// {{{github-repository}}} injected
-const someValue = 10;
+const message = 'Hello from {{{github-repository}}}';
 
-export { someValue };
+export { message };
 "
 `;

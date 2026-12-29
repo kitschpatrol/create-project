@@ -7,6 +7,7 @@
 		"vite",
 		"webpack",
 		"rspack",
+		"rsbuild",
 		"rollup",
 		"rolldown",
 		"esbuild",
@@ -31,13 +32,14 @@
 	"type": "module",
 	"exports": {
 		".": "./dist/index.js",
-		"./*": "./*",
 		"./api": "./dist/api.js",
 		"./bun": "./dist/bun.js",
 		"./esbuild": "./dist/esbuild.js",
 		"./farm": "./dist/farm.js",
+		"./package.json": "./package.json",
 		"./rolldown": "./dist/rolldown.js",
 		"./rollup": "./dist/rollup.js",
+		"./rsbuild": "./dist/rsbuild.js",
 		"./rspack": "./dist/rspack.js",
 		"./vite": "./dist/vite.js",
 		"./webpack": "./dist/webpack.js"
@@ -76,6 +78,8 @@
 		"@farmfe/core": ">=2.0.2",
 		"@kitschpatrol/chagent": "^0.11.0",
 		"@kitschpatrol/shared-config": "^8.16.0",
+		"@rsbuild/core": "^2.3.10",
+		"@rspack/core": "^2.3.7",
 		"@vitest/browser-playwright": "^5.1.2",
 		"bumpp": "^12.3.0",
 		"esbuild": "*",
@@ -91,14 +95,22 @@
 	},
 	"peerDependencies": {
 		"@farmfe/core": ">=1",
+		"@rsbuild/core": "^1.0.1 || ^2",
+		"@rspack/core": "^1 || ^2",
 		"esbuild": "*",
 		"rolldown": "^1",
 		"rollup": "^4.1 || ^5",
 		"vite": ">=3",
-		"webpack": "^4 || ^5"
+		"webpack": "^5"
 	},
 	"peerDependenciesMeta": {
 		"@farmfe/core": {
+			"optional": true
+		},
+		"@rsbuild/core": {
+			"optional": true
+		},
+		"@rspack/core": {
 			"optional": true
 		},
 		"esbuild": {
