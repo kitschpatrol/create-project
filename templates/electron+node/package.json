@@ -33,7 +33,7 @@
 		"test": "vitest run"
 	},
 	"dependencies": {
-		"lognow": "^0.8.10"
+		"lognow": "^0.9.0"
 	},
 	"devDependencies": {
 		"@kitschpatrol/chagent": "^0.11.0",
