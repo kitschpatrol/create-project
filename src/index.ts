@@ -3,14 +3,13 @@
 import { runTemplateCli } from 'bingo'
 import template from './template'
 
-// Bingo builds its "run again" tip from the basename of process.argv[1],
-// which under pnpm's shell-shim bins is the real script path, producing
-// `npx index.js`. Rewrite it to the canonical invocation on the way out.
-// See getRerunCommand in https://github.com/bingo-js/bingo
+// Bingo suggests commands as `<package runner> @kitschpatrol/create-project` and
+// has no option to change them, so show the readme's `pnpm create` form instead.
+const BINGO_COMMAND_REGEX = /(?:bunx|npx|pnpm dlx|yarn dlx) @kitschpatrol\/create-project/gv
 const originalWrite = process.stdout.write.bind(process.stdout)
 process.stdout.write = ((...args: Parameters<typeof process.stdout.write>) => {
 	if (typeof args[0] === 'string') {
-		args[0] = args[0].replace('npx index.js', 'pnpm create @kitschpatrol/project@latest')
+		args[0] = args[0].replaceAll(BINGO_COMMAND_REGEX, 'pnpm create @kitschpatrol/project@latest')
 	}
 
 	return originalWrite(...args)

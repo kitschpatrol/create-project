@@ -89,41 +89,41 @@ A newly published version may remain unavailable until it passes pnpm's default
 Bingo template options:
 
   --directory (string): What local directory path to run under
-      npx @kitschpatrol/create-project --directory my-fancy-project
+      pnpm create @kitschpatrol/project@latest --directory my-fancy-project
 
   --help (boolean): Prints help text.
-      npx @kitschpatrol/create-project --help
+      pnpm create @kitschpatrol/project@latest --help
 
   --mode ("setup" | "transition"): Which mode to run in.
-      npx @kitschpatrol/create-project --mode setup
-      npx @kitschpatrol/create-project --mode transition
+      pnpm create @kitschpatrol/project@latest --mode setup
+      pnpm create @kitschpatrol/project@latest --mode transition
 
   --offline (boolean): Whether to run in an "offline" mode that skips network requests.
-      npx @kitschpatrol/create-project --offline
+      pnpm create @kitschpatrol/project@latest --offline
 
   --owner (string): What GitHub organization or user the repository will be under.
-      npx @kitschpatrol/create-project --owner my-org
+      pnpm create @kitschpatrol/project@latest --owner my-org
 
   --remote (boolean): Whether to create a remote repository on GitHub if one does not already exist.
-      npx @kitschpatrol/create-project --remote
+      pnpm create @kitschpatrol/project@latest --remote
 
   --repo-visibility ("public" | "private" | "internal"): Whether a newly created remote repository should be public, private, or internal. Requires --remote.
-      npx @kitschpatrol/create-project --repo-visibility private
+      pnpm create @kitschpatrol/project@latest --repo-visibility private
 
   --repository (string): What the repository will be named.
-      npx @kitschpatrol/create-project --repository my-fancy-project
+      pnpm create @kitschpatrol/project@latest --repository my-fancy-project
 
   --skip-files (boolean): Whether to skip creating files on disk.
-      npx @kitschpatrol/create-project --skip-files
+      pnpm create @kitschpatrol/project@latest --skip-files
 
   --skip-requests (boolean): Whether to skip sending network requests as specified by templates.
-      npx @kitschpatrol/create-project --skip-requests
+      pnpm create @kitschpatrol/project@latest --skip-requests
 
   --skip-scripts (boolean): Whether to skip running local scripts as specified by templates.
-      npx @kitschpatrol/create-project --skip-scripts
+      pnpm create @kitschpatrol/project@latest --skip-scripts
 
   --version (boolean): Prints package versions.
-      npx @kitschpatrol/create-project --version
+      pnpm create @kitschpatrol/project@latest --version
 
 
 Create Kitschpatrol Project options:
