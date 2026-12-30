@@ -42,7 +42,7 @@
 	},
 	"dependencies": {
 		"@types/node": "~24.13.6",
-		"lognow": "^0.9.0"
+		"lognow": "^0.9.1"
 	},
 	"devDependencies": {
 		"@arethetypeswrong/core": "^0.18.5",

@@ -84,7 +84,7 @@
 		"@rsbuild/core": "^2.3.10",
 		"@rspack/core": "^2.3.7",
 		"@vitest/browser-playwright": "^5.1.2",
-		"astro": "^7.5.3",
+		"astro": "^7.5.4",
 		"bumpp": "^12.3.0",
 		"esbuild": "*",
 		"poptab": "^1.2.4",
@@ -95,7 +95,7 @@
 		"typescript": "~6.0.3",
 		"vite": "^8.4.6",
 		"vitest": "^5.1.2",
-		"webpack": "^5.114.4"
+		"webpack": "^5.114.5"
 	},
 	"peerDependencies": {
 		"@farmfe/core": ">=1",

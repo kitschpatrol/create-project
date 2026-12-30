@@ -39,7 +39,7 @@
 		"@types/node": "~26.6.12",
 		"bumpp": "^12.3.0",
 		"cf": "^1.4.0",
-		"metascope": "0.14.0",
+		"metascope": "0.15.1",
 		"modern-web-guidance": "^1.0.5",
 		"poptab": "^1.2.4",
 		"shx": "^0.4.0",
@@ -52,7 +52,7 @@
 	"devEngines": {
 		"runtime": {
 			"name": "node",
-			"version": ">=26.13.1"
+			"version": ">=26.15.1"
 		}
 	}
 }
