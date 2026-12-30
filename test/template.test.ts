@@ -522,7 +522,6 @@ assert.equal(doSomethingElse(), 'Something else happened')
 					const html = await fs.readFile(path.join(assets, 'index.html'), 'utf8')
 					expect(html).toContain('src="/test-web/assets/')
 
-					// Written by a separate step after `vite build`, straight into its output.
 					const version = JSON.parse(
 						await fs.readFile(path.join(assets, 'version.json'), 'utf8'),
 					) as { package: { name: string } }

@@ -28,6 +28,7 @@ minimumReleaseAgeExclude:
   - magicast@0.6.1
   - metascope@0.15.1
   - prettier-plugin-jsdoc@1.11.1
+  - unplugin-metascope@1.0.0
 overrides:
   # These callers use glob's promise API, and minimatch 9 is vulnerable. Remove each override when the
   # caller upgrades from glob 10 or minimatch 9.
