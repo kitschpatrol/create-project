@@ -24,7 +24,8 @@ The site is deployed to Cloudflare Workers with the
 
 - `pnpm dev` starts Vite's development server.
 - `pnpm build` runs `vite build`, which writes the site and its `version.json` to
-  `.cloudflare/output/v1/`.
+  `.cloudflare/output/v1/`, and then checks that output against Cloudflare's
+  limits.
 - `pnpm preview` builds the site, serves the result in the local Workers
   runtime, and opens it. Re-run it after source changes.
 - `pnpm release` bumps the version, builds the site, and deploys that build with
@@ -49,6 +50,13 @@ account.
 [unplugin-metascope](https://github.com/kitschpatrol/unplugin-metascope), and
 contains the build date, package name and version, and Git branch, short commit,
 commit date, and latest tag.
+
+[unplugin-mtow](https://github.com/kitschpatrol/unplugin-mtow) fails the build if
+it's over one of the
+[limits](https://developers.cloudflare.com/workers/platform/limits/) of the
+Workers Free plan, like 20,000 files or 25 MiB per file, and warns if it's close
+to one. If your Cloudflare account is on the Workers Paid plan, change `mtow()`
+to `mtow({ tier: 'paid' })` in `vite.config.ts`.
 
 ### Benchmarks
 
