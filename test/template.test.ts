@@ -130,7 +130,6 @@ describe('Template Generation and Build Tests', () => {
 						'github-token-command': "echo 'test-token'",
 						'homebrew-tap': 'test-owner/tap',
 						'npm-otp-command': "echo 'test-otp'",
-						'npm-token-command': "echo 'test-auth'",
 						type: templateType,
 					},
 				})

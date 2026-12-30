@@ -135,7 +135,6 @@ Create Kitschpatrol Project options:
   --cli-command-name (string): CLI command name (if applicable).
   --github-owner (string): The owner of the repository.
   --github-repository (string): The name of the repository / package.
-  --npm-token-command (string): A shell command that returns a granular token for publishing to the npm registry.
   --npm-otp-command (string): A shell command that returns a one-time password for publishing to the npm registry.
   --homebrew-tap (string): The Homebrew tap that CLI templates publish to, as "owner/name".
   --github-token-command (string): A shell command that returns a token for publishing GitHub releases.
@@ -196,7 +195,7 @@ NPM_TOKEN=$(op read 'op://Personal/npm/token') pnpm release
 
 #### npm one-time password
 
-As of August 2026, [2fa is required](https://docs.npmjs.com/about-access-tokens#account-identity-actions-require-an-interactive-2fa-challenge) alongside the token for publishing packages to npm.
+As of August 2026, [2fa is required](https://docs.npmjs.com/about-access-tokens#account-identity-actions-require-an-interactive-2fa-challenge) alongside an access token for publishing packages to npm.
 
 The default `--npm-otp-command` template value expects you to have the [1Password CLI installed](https://1password.com/downloads/command-line), with your npm OTP configured and stored at a specific path in 1Password.
 

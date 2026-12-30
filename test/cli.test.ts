@@ -16,7 +16,6 @@ const MINIMAL_OPTIONS = {
 	'author-url': 'https://example.com',
 	'github-owner': 'test-owner',
 	'github-repository': 'test-project',
-	'npm-token-command': 'echo auth',
 	owner: 'test-owner',
 	repository: 'test-project',
 }

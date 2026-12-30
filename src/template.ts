@@ -42,10 +42,6 @@ const templateOptions = {
 		.string()
 		.default(`new-project`)
 		.describe('The name of the repository / package'),
-	'npm-token-command': z
-		.string()
-		.default("op read 'op://Personal/npm/token'")
-		.describe('A shell command that returns a granular token for publishing to the npm registry'),
 	'npm-otp-command': z
 		.string()
 		.default('op item get npm --otp')
