@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import inspect from 'vite-plugin-inspect'
 import mkcert from 'vite-plugin-mkcert'
-import starter from '../src/vite'
+import starter from '../src/vite.ts'
 
 export default defineConfig({
 	plugins: [process.env.CI === undefined ? mkcert() : undefined, inspect(), starter()],

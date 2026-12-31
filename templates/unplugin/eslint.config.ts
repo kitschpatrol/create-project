@@ -17,6 +17,21 @@ export default eslintConfig(
 			},
 		},
 		// Template-dev-only-end
+		ts: {
+			overrides: {
+				// Vite's native config loader and Node.js can't load extensionless relative imports
+				'import/extensions': [
+					'error',
+					'always',
+					{
+						checkTypeImports: true,
+						fix: true,
+						// Skip packages and virtual modules
+						pathGroupOverrides: [{ action: 'ignore', pattern: '[!.]*/**' }],
+					},
+				],
+			},
+		},
 		type: 'lib',
 	},
 	{

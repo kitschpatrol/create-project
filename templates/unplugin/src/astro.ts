@@ -11,8 +11,8 @@
  */
 
 import type { AstroIntegration } from 'astro'
-import type { Options } from './core/options'
-import { starter } from './index'
+import type { Options } from './core/options.ts'
+import { starter } from './index.ts'
 
 /**
  * Astro integration

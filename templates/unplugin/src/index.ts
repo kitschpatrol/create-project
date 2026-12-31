@@ -1,7 +1,7 @@
 import type { UnpluginInstance } from 'unplugin'
 import { createUnplugin } from 'unplugin'
-import type { Options } from './core/options'
-import { resolveOptions } from './core/options'
+import type { Options } from './core/options.ts'
+import { resolveOptions } from './core/options.ts'
 
 const PLACEHOLDER = '__UNPLUGIN__'
 

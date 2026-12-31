@@ -2,7 +2,7 @@ import { globSync } from 'node:fs'
 import path from 'node:path'
 import { rolldown } from 'rolldown'
 import { describe, expect, it } from 'vitest'
-import starter from '../src/rolldown'
+import starter from '../src/rolldown.ts'
 
 const fixturesDirectory = path.resolve(import.meta.dirname, 'fixtures')
 const fixtures = globSync('*.js', { cwd: fixturesDirectory })

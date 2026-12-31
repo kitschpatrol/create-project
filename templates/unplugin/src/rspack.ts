@@ -4,7 +4,7 @@
  * @module
  */
 
-import { starter } from './index'
+import { starter } from './index.ts'
 
 /**
  * Rspack plugin
