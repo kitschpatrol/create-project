@@ -6,70 +6,49 @@ allowBuilds:
   esbuild: true
   workerd: true
 ignoreWorkspaceRootCheck: true
-minimumReleaseAgeExclude:
-  - '@kitschpatrol/cspell-config@8.16.0'
-  - '@kitschpatrol/eslint-config@8.16.0'
-  - '@kitschpatrol/knip-config@8.16.0'
-  - '@kitschpatrol/mdat-config@8.16.0'
-  - '@kitschpatrol/mtow@1.0.0'
-  - '@kitschpatrol/prettier-config@8.16.0'
-  - '@kitschpatrol/remark-config@8.16.0'
-  - '@kitschpatrol/repo-config@8.16.0'
-  - '@kitschpatrol/shared-config@8.16.0'
-  - '@kitschpatrol/stylelint-config@8.16.0'
-  - '@kitschpatrol/typescript-config@8.16.0'
-  - '@kitschpatrol/unplugin-mtow@1.0.0'
-  - '@stylistic/eslint-plugin@6.1.2'
-  - '@typescript-eslint/eslint-plugin@8.79.0'
-  - '@typescript-eslint/parser@8.79.0'
-  - '@typescript-eslint/scope-manager@8.79.0'
-  - '@typescript-eslint/type-utils@8.79.0'
-  - '@typescript-eslint/types@8.79.0'
-  - '@typescript-eslint/utils@8.79.0'
-  - '@typescript-eslint/visitor-keys@8.79.0'
-  - '@vitest/eslint-plugin@1.6.30'
-  - eslint-plugin-jsdoc@65.11.0
-  - lognow@0.9.1
-  - magicast@0.6.1
-  - metascope@0.15.1
-  - unplugin-metascope@1.0.0
 overrides:
+  # Vulnerable ws, pinned exactly by the Cloudflare packages. Remove each override when the caller
+  # depends on ws 8.23.4 or later.
+  '@cloudflare/vite-plugin@2>ws@8': ^8.23.4
   # node-gyp 12 needs the stream API that tar 8 removed. Remove when the caller upgrades to node-gyp 13.
   '@electron/rebuild@4>node-gyp@12': ^13.2.0
   # Vulnerable minimatch. Remove when electron-builder upgrades to universal 3.
-  '@electron/universal@2>minimatch@9': ^11.0.8
+  '@electron/universal@2>minimatch@9': ^11.0.31
   # Farm 2 declares Vite 5 but never imports it. Remove when Farm drops or updates the dependency.
   '@farmfe/core@2>vite@5': '-'
-  # These callers use glob's promise API, and minimatch 9 is vulnerable. Remove each override when the
-  # caller upgrades from glob 10 or minimatch 9.
-  '@npmcli/map-workspaces@3>glob@10': ^15.0.0
-  '@npmcli/map-workspaces@3>minimatch@9': ^11.0.8
-  '@npmcli/package-json@5>glob@10': ^15.0.0
+  # These callers use glob's promise API, and glob 14 and minimatch 9 are vulnerable. Remove each override
+  # when the caller upgrades from glob 10, glob 14, or minimatch 9.
+  '@npmcli/map-workspaces@3>glob@10': ^15.0.20
+  '@npmcli/map-workspaces@3>minimatch@9': ^11.0.31
+  '@npmcli/map-workspaces@6>glob@14': ^15.0.20
+  '@npmcli/package-json@5>glob@10': ^15.0.20
+  '@npmcli/package-json@8>glob@14': ^15.0.20
   # Remove once typescript-eslint fixes single-run Program memory use, which
   # exhausts the default heap when linting all templates at once.
   # https://github.com/typescript-eslint/typescript-eslint/issues/13109
   '@typescript-eslint/typescript-estree': 8.72.0
   # Vulnerable minimatch. Remove along with the typescript-estree pin above.
-  '@typescript-eslint/typescript-estree@8>minimatch@10': ^11.0.8
+  '@typescript-eslint/typescript-estree@8>minimatch@10': ^11.0.31
   # Vulnerable minimatch, semver, and tar. Remove when electron-builder reaches 27.
-  app-builder-lib@26>minimatch@10: ^11.0.8
+  app-builder-lib@26>minimatch@10: ^11.0.31
   app-builder-lib@26>semver@7: ^7.8.6
-  app-builder-lib@26>tar@7: ^8.1.6
+  app-builder-lib@26>tar@7: ^8.2.3
   # Remove once the installed version declares ESLint 10 support.
   # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/issues/1075
   # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081
   eslint-plugin-jsx-a11y@6>eslint:peer: ^10.0.0
   # Vulnerable domutils. htmlparser2 only uses its getFeed(). Remove when the callers reach htmlparser2 12.
   # cspell:ignore domutils
-  htmlparser2@10>domutils@3: ^4.1.0
-  htmlparser2@9>domutils@3: ^4.1.0
-  # Vulnerable minimatch. Remove when nodemon 3.1.15 is installed.
-  nodemon@3>minimatch@10: ^11.0.8
+  htmlparser2@10>domutils@3: ^4.1.2
+  htmlparser2@9>domutils@3: ^4.1.2
+  # Vulnerable ws, pinned exactly by the Cloudflare packages. Remove each override when the caller
+  # depends on ws 8.23.4 or later.
+  miniflare@5>ws@8: ^8.23.4
   # Vulnerable css-what and domutils. Remove when svgo upgrades to css-select 7 and css-what 8.
   svgo@4>css-select@6: ^7.0.0
   svgo@4>css-what@7: ^8.1.0
   # unified-engine 11 uses hasMagic() and the promise returned by glob(). Remove when v11 leaves the tree.
-  'unified-engine@11>glob@10': ^15.0.0
+  'unified-engine@11>glob@10': ^15.0.20
 packages:
   - '.'
   - templates/*
@@ -77,6 +56,8 @@ packages:
 permissions:
   '@kitschpatrol/shared-config':
     skills: true
+  bingo:
+    skills: false
   mdat:
     skills: false
   modern-web-guidance:

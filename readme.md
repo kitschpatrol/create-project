@@ -215,8 +215,8 @@ otherwise the token from `gh auth token`.
 
 MDAT finds the tap in the `release` script and adds a Homebrew badge and install
 instructions to the generated readme. If you don't want to publish to Homebrew,
-remove the `brewpub` command from the script and `brewpub` from
-`devDependencies`, then run `pnpm fix`.
+remove the `brewpub` command from the script, `brewpub` from
+`devDependencies`, and `homebrew-formula` from `keywords`, then run `pnpm fix`.
 
 ### GitHub release configuration
 

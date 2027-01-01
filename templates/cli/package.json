@@ -4,7 +4,8 @@
 	"description": "A {{{type}}} project.",
 	"keywords": [
 		"cli",
-		"npm-package"
+		"npm-package",
+		"homebrew-formula"
 	],
 	"homepage": "https://github.com/{{{github-owner}}}/{{{github-repository}}}",
 	"bugs": "https://github.com/{{{github-owner}}}/{{{github-repository}}}/issues",
