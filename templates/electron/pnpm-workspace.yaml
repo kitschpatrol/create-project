@@ -1,45 +1,19 @@
 allowBuilds:
   electron-winstaller: true
-  esbuild: true
-minimumReleaseAgeExclude:
-  - '@kitschpatrol/cspell-config@8.16.0'
-  - '@kitschpatrol/eslint-config@8.16.0'
-  - '@kitschpatrol/knip-config@8.16.0'
-  - '@kitschpatrol/mdat-config@8.16.0'
-  - '@kitschpatrol/prettier-config@8.16.0'
-  - '@kitschpatrol/remark-config@8.16.0'
-  - '@kitschpatrol/repo-config@8.16.0'
-  - '@kitschpatrol/shared-config@8.16.0'
-  - '@kitschpatrol/stylelint-config@8.16.0'
-  - '@kitschpatrol/typescript-config@8.16.0'
-  - '@stylistic/eslint-plugin@6.1.2'
-  - '@typescript-eslint/eslint-plugin@8.79.0'
-  - '@typescript-eslint/parser@8.79.0'
-  - '@typescript-eslint/project-service@8.79.0'
-  - '@typescript-eslint/scope-manager@8.79.0'
-  - '@typescript-eslint/tsconfig-utils@8.79.0'
-  - '@typescript-eslint/type-utils@8.79.0'
-  - '@typescript-eslint/types@8.79.0'
-  - '@typescript-eslint/typescript-estree@8.79.0'
-  - '@typescript-eslint/utils@8.79.0'
-  - '@typescript-eslint/visitor-keys@8.79.0'
-  - '@vitest/eslint-plugin@1.6.30'
-  - eslint-plugin-jsdoc@65.11.0
-  - lognow@0.9.1
-  - magicast@0.6.1
-  - prettier-plugin-jsdoc@1.11.1
 overrides:
   # node-gyp 12 needs the stream API that tar 8 removed. Remove when the caller upgrades to node-gyp 13.
   '@electron/rebuild@4>node-gyp@12': ^13.2.0
   # Vulnerable minimatch. Remove when electron-builder upgrades to universal 3.
-  '@electron/universal@2>minimatch@9': ^11.0.30
-  # These callers use glob's promise API, and minimatch 9 is vulnerable. Remove each override when the
-  # caller upgrades from glob 10 or minimatch 9.
-  '@npmcli/map-workspaces@3>glob@10': ^15.0.19
-  '@npmcli/map-workspaces@3>minimatch@9': ^11.0.30
-  '@npmcli/package-json@5>glob@10': ^15.0.19
+  '@electron/universal@2>minimatch@9': ^11.0.31
+  # These callers use glob's promise API, and glob 14 and minimatch 9 are vulnerable. Remove each override
+  # when the caller upgrades from glob 10, glob 14, or minimatch 9.
+  '@npmcli/map-workspaces@3>glob@10': ^15.0.20
+  '@npmcli/map-workspaces@3>minimatch@9': ^11.0.31
+  '@npmcli/map-workspaces@6>glob@14': ^15.0.20
+  '@npmcli/package-json@5>glob@10': ^15.0.20
+  '@npmcli/package-json@8>glob@14': ^15.0.20
   # Vulnerable minimatch, semver, and tar. Remove when electron-builder reaches 27.
-  app-builder-lib@26>minimatch@10: ^11.0.30
+  app-builder-lib@26>minimatch@10: ^11.0.31
   app-builder-lib@26>semver@7: ^7.8.6
   app-builder-lib@26>tar@7: ^8.2.3
   # Remove once the installed version declares ESLint 10 support.
@@ -51,7 +25,7 @@ overrides:
   htmlparser2@10>domutils@3: ^4.1.2
   htmlparser2@9>domutils@3: ^4.1.2
   # unified-engine 11 uses hasMagic() and the promise returned by glob(). Remove when v11 leaves the tree.
-  'unified-engine@11>glob@10': ^15.0.19
+  'unified-engine@11>glob@10': ^15.0.20
 permissions:
   '@kitschpatrol/shared-config':
     skills: true

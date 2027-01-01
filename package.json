@@ -42,7 +42,7 @@
 		"update-templates-major": "for dir in ./templates/*; do taze major -w --cwd \"$dir\" --exclude @types/node,typescript,vite; done"
 	},
 	"dependencies": {
-		"bingo": "^0.18.2",
+		"bingo": "^0.18.3",
 		"bingo-fs": "^0.9.0",
 		"handlebars": "^4.7.10",
 		"zod": "^4.6.7"
